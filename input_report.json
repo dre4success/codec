@@ -1,0 +1,44 @@
+[
+ {
+  "codecName": "h264_software",
+  "container": "mp4",
+  "outputFile": "input_h264_software.mp4",
+  "sizeBytes": 6063567,
+  "encodeTimeSeconds": 41
+  },
+ {
+  "codecName": "h265_software",
+  "container": "mp4",
+  "outputFile": "input_h265_software.mp4",
+  "sizeBytes": 2959319,
+  "encodeTimeSeconds": 28
+  },
+ {
+  "codecName": "vp9_software",
+  "container": "webm",
+  "outputFile": "input_vp9_software.webm",
+  "sizeBytes": 6884680,
+  "encodeTimeSeconds": 56
+  },
+ {
+  "codecName": "av1_software",
+  "container": "mkv",
+  "outputFile": "input_av1_software.mkv",
+  "sizeBytes": 2620352,
+  "encodeTimeSeconds": 202
+  },
+ {
+  "codecName": "h264_hardware",
+  "container": "mp4",
+  "outputFile": "input_h264_hardware.mp4",
+  "sizeBytes": 5268424,
+  "encodeTimeSeconds": 4
+  },
+ {
+  "codecName": "h265_hardware",
+  "container": "mp4",
+  "outputFile": "input_h265_hardware.mp4",
+  "sizeBytes": 3351242,
+  "encodeTimeSeconds": 5
+  }
+]
