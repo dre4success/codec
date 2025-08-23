@@ -2,42 +2,192 @@
  {
   "codecName": "h264_software",
   "container": "mp4",
-  "outputFile": "input_h264_software.mp4",
+  "resolution": "480p",
+  "outputFile": "input_encodes/input_h264_software_480.mp4",
+  "sizeBytes": 465210,
+  "encodeTimeSeconds": 6
+  },
+ {
+  "codecName": "h265_software",
+  "container": "mp4",
+  "resolution": "480p",
+  "outputFile": "input_encodes/input_h265_software_480.mp4",
+  "sizeBytes": 343859,
+  "encodeTimeSeconds": 5
+  },
+ {
+  "codecName": "vp9_software",
+  "container": "webm",
+  "resolution": "480p",
+  "outputFile": "input_encodes/input_vp9_software_480.webm",
+  "sizeBytes": 495691,
+  "encodeTimeSeconds": 9
+  },
+ {
+  "codecName": "av1_software",
+  "container": "mkv",
+  "resolution": "480p",
+  "outputFile": "input_encodes/input_av1_software_480.mkv",
+  "sizeBytes": 257005,
+  "encodeTimeSeconds": 20
+  },
+ {
+  "codecName": "h264_hardware",
+  "container": "mp4",
+  "resolution": "480p",
+  "outputFile": "input_encodes/input_h264_hardware_480.mp4",
+  "sizeBytes": 5209221,
+  "encodeTimeSeconds": 3
+  },
+ {
+  "codecName": "h265_hardware",
+  "container": "mp4",
+  "resolution": "480p",
+  "outputFile": "input_encodes/input_h265_hardware_480.mp4",
+  "sizeBytes": 3279395,
+  "encodeTimeSeconds": 4
+  },
+ {
+  "codecName": "h264_software",
+  "container": "mp4",
+  "resolution": "720p",
+  "outputFile": "input_encodes/input_h264_software_720.mp4",
+  "sizeBytes": 742989,
+  "encodeTimeSeconds": 8
+  },
+ {
+  "codecName": "h265_software",
+  "container": "mp4",
+  "resolution": "720p",
+  "outputFile": "input_encodes/input_h265_software_720.mp4",
+  "sizeBytes": 465757,
+  "encodeTimeSeconds": 7
+  },
+ {
+  "codecName": "vp9_software",
+  "container": "webm",
+  "resolution": "720p",
+  "outputFile": "input_encodes/input_vp9_software_720.webm",
+  "sizeBytes": 841067,
+  "encodeTimeSeconds": 11
+  },
+ {
+  "codecName": "av1_software",
+  "container": "mkv",
+  "resolution": "720p",
+  "outputFile": "input_encodes/input_av1_software_720.mkv",
+  "sizeBytes": 394260,
+  "encodeTimeSeconds": 38
+  },
+ {
+  "codecName": "h264_hardware",
+  "container": "mp4",
+  "resolution": "720p",
+  "outputFile": "input_encodes/input_h264_hardware_720.mp4",
+  "sizeBytes": 5150764,
+  "encodeTimeSeconds": 4
+  },
+ {
+  "codecName": "h265_hardware",
+  "container": "mp4",
+  "resolution": "720p",
+  "outputFile": "input_encodes/input_h265_hardware_720.mp4",
+  "sizeBytes": 2864801,
+  "encodeTimeSeconds": 3
+  },
+ {
+  "codecName": "h264_software",
+  "container": "mp4",
+  "resolution": "1080p",
+  "outputFile": "input_encodes/input_h264_software_1080.mp4",
+  "sizeBytes": 1275637,
+  "encodeTimeSeconds": 13
+  },
+ {
+  "codecName": "h265_software",
+  "container": "mp4",
+  "resolution": "1080p",
+  "outputFile": "input_encodes/input_h265_software_1080.mp4",
+  "sizeBytes": 721469,
+  "encodeTimeSeconds": 11
+  },
+ {
+  "codecName": "vp9_software",
+  "container": "webm",
+  "resolution": "1080p",
+  "outputFile": "input_encodes/input_vp9_software_1080.webm",
+  "sizeBytes": 1458197,
+  "encodeTimeSeconds": 20
+  },
+ {
+  "codecName": "av1_software",
+  "container": "mkv",
+  "resolution": "1080p",
+  "outputFile": "input_encodes/input_av1_software_1080.mkv",
+  "sizeBytes": 695147,
+  "encodeTimeSeconds": 68
+  },
+ {
+  "codecName": "h264_hardware",
+  "container": "mp4",
+  "resolution": "1080p",
+  "outputFile": "input_encodes/input_h264_hardware_1080.mp4",
+  "sizeBytes": 5155699,
+  "encodeTimeSeconds": 4
+  },
+ {
+  "codecName": "h265_hardware",
+  "container": "mp4",
+  "resolution": "1080p",
+  "outputFile": "input_encodes/input_h265_hardware_1080.mp4",
+  "sizeBytes": 2837540,
+  "encodeTimeSeconds": 4
+  },
+ {
+  "codecName": "h264_software",
+  "container": "mp4",
+  "resolution": "2160p",
+  "outputFile": "input_encodes/input_h264_software_2160.mp4",
   "sizeBytes": 6063567,
   "encodeTimeSeconds": 41
   },
  {
   "codecName": "h265_software",
   "container": "mp4",
-  "outputFile": "input_h265_software.mp4",
+  "resolution": "2160p",
+  "outputFile": "input_encodes/input_h265_software_2160.mp4",
   "sizeBytes": 2959319,
-  "encodeTimeSeconds": 28
+  "encodeTimeSeconds": 30
   },
  {
   "codecName": "vp9_software",
   "container": "webm",
-  "outputFile": "input_vp9_software.webm",
+  "resolution": "2160p",
+  "outputFile": "input_encodes/input_vp9_software_2160.webm",
   "sizeBytes": 6884680,
-  "encodeTimeSeconds": 56
+  "encodeTimeSeconds": 62
   },
  {
   "codecName": "av1_software",
   "container": "mkv",
-  "outputFile": "input_av1_software.mkv",
+  "resolution": "2160p",
+  "outputFile": "input_encodes/input_av1_software_2160.mkv",
   "sizeBytes": 2620352,
-  "encodeTimeSeconds": 202
+  "encodeTimeSeconds": 230
   },
  {
   "codecName": "h264_hardware",
   "container": "mp4",
-  "outputFile": "input_h264_hardware.mp4",
+  "resolution": "2160p",
+  "outputFile": "input_encodes/input_h264_hardware_2160.mp4",
   "sizeBytes": 5268424,
-  "encodeTimeSeconds": 4
+  "encodeTimeSeconds": 5
   },
  {
   "codecName": "h265_hardware",
   "container": "mp4",
-  "outputFile": "input_h265_hardware.mp4",
+  "resolution": "2160p",
+  "outputFile": "input_encodes/input_h265_hardware_2160.mp4",
   "sizeBytes": 3351242,
   "encodeTimeSeconds": 5
   }

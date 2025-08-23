@@ -4,3 +4,5 @@
 *.mov
 *.webm
 .DS_Store
+input_encodes
+*.png

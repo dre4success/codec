@@ -6,6 +6,7 @@ INPUT_FILE="$1"
 # Get the base name of the file without the extension for reporting naming
 BASENAME=$(basename "${INPUT_FILE%.*}")
 REPORT_FILE="${BASENAME}_report.json"
+OUTPUT_DIR="${BASENAME}_encodes"
 
 # Check if an input file was provided
 if [[ -z "$INPUT_FILE" ]]; then
@@ -13,6 +14,9 @@ if [[ -z "$INPUT_FILE" ]]; then
     echo "Usage: ./encode_lab.sh your_video_file.mov"
     exit 1
 fi
+
+mkdir -p "$OUTPUT_DIR"
+echo "✅ Output files will be saved in: ${OUTPUT_DIR}/"
 
 # --- Main Logic ---
 
@@ -24,14 +28,14 @@ run_experiment() {
     local codec_name="$1"
     local container_ext="$2"
     local ffmpeg_options="$3"
-    local output_file="${BASENAME}_${codec_name}.${container_ext}"
+    local resolution="$4"
+    local output_file="${OUTPUT_DIR}/${BASENAME}_${codec_name}_${resolution}.${container_ext}"
 
-    echo "🧪 Running experiment: ${codec_name} in ${container_ext}..."
+    echo "🧪 Running: ${codec_name} at ${resolution}..."
 
     # Time the encoding process
     start_time=$(date +%s)
-    # Run FFmpeg, redirecting all output to /dev/null to keep the console clean
-    ffmpeg -y -i "$INPUT_FILE" ${ffmpeg_options} "$output_file" >/dev/null 2>&1
+    ffmpeg -y -i "$INPUT_FILE" -vf scale=-2:${resolution} ${ffmpeg_options} "$output_file" >/dev/null 2>&1
     end_time=$(date +%s)
     encode_time=$((end_time - start_time))
 
@@ -42,6 +46,7 @@ run_experiment() {
     echo " {" >> "$REPORT_FILE"
     echo "  \"codecName\": \"${codec_name}\"," >> "$REPORT_FILE"
     echo "  \"container\": \"${container_ext}\"," >> "$REPORT_FILE"
+    echo "  \"resolution\": \"${resolution}p\"," >> "$REPORT_FILE"
     echo "  \"outputFile\": \"${output_file}\"," >> "$REPORT_FILE"
     echo "  \"sizeBytes\": ${file_size}," >> "$REPORT_FILE"
     echo "  \"encodeTimeSeconds\": ${encode_time}" >> "$REPORT_FILE"
@@ -50,16 +55,23 @@ run_experiment() {
     echo "✅ Done. Time: ${encode_time}s, Size: ${file_size} bytes."
 }
 
-# --- Experiments ---
-# === Software (Using CPU) Encoders ===
-run_experiment "h264_software" "mp4" "-c:v libx264 -crf 23 -preset medium -c:a aac -movflags +faststart"
-run_experiment "h265_software" "mp4" "-c:v libx265 -crf 28 -preset medium -c:a aac -movflags +faststart"
-run_experiment "vp9_software" "webm" "-c:v libvpx-vp9 -crf 32 -b:v 0 -c:a libopus"
-run_experiment "av1_software" "mkv" "-c:v libaom-av1 -crf 35 -b:v 0 -cpu-used 4 -c:a libopus"
+# --- Resolutions to try ---
+resolutions=("480" "720" "1080" "2160")
 
-# === Hardware (Mac M2 Media Engine) Encoders ===
-run_experiment "h264_hardware" "mp4" "-c:v h264_videotoolbox -b:v 8M -c:a aac -movflags +faststart"
-run_experiment "h265_hardware" "mp4" "-c:v hevc_videotoolbox -b:v 5M -c:a aac -movflags +faststart"
+for res in "${resolutions[@]}"; do
+
+    # --- Experiments ---
+    # === Software (Using CPU) Encoders ===
+    run_experiment "h264_software" "mp4" "-c:v libx264 -crf 23 -preset medium -c:a aac -movflags +faststart" "$res"
+    run_experiment "h265_software" "mp4" "-c:v libx265 -crf 28 -preset medium -c:a aac -movflags +faststart" "$res"
+    run_experiment "vp9_software" "webm" "-c:v libvpx-vp9 -crf 32 -b:v 0 -c:a libopus" "$res"
+    run_experiment "av1_software" "mkv" "-c:v libaom-av1 -crf 35 -b:v 0 -cpu-used 4 -c:a libopus" "$res"
+
+    # === Hardware (Mac M2 Media Engine) Encoders ===
+    run_experiment "h264_hardware" "mp4" "-c:v h264_videotoolbox -b:v 8M -c:a aac -movflags +faststart" "$res"
+    run_experiment "h265_hardware" "mp4" "-c:v hevc_videotoolbox -b:v 5M -c:a aac -movflags +faststart" "$res"
+
+done
 
 # --- Finalize Report ---
 
